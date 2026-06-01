@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Traum-Analyse</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(to bottom,#050816,#10002a,#1b0038);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+    font-family:Arial,sans-serif;
+    position:relative;
+    padding:20px;
+}
+
+/* Sterne */
+
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* Titel */
+
+.main-title{
+    text-align:center;
+    font-size:4rem;
+    margin-bottom:25px;
+    color:#dcc3ff;
+    text-shadow:0 0 20px #b366ff;
+    font-family:'Cinzel', serif;
+    letter-spacing:5px;
+}
+
+/* Container */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+
+/* Karten */
+
+.card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 0 30px rgba(180,100,255,0.15);
+}
+
+/* Inputs */
+
+textarea,
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    margin-top:10px;
+    margin-bottom:15px;
+    font-size:1rem;
+}
+
+textarea{
+    height:180px;
+    resize:none;
+}
+
+textarea:focus,
+input:focus{
+    outline:none;
+    border:1px solid #b366ff;
+}
+
+/* Buttons */
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:15px;
+    background:#7a2cff;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#a15cff;
+    transform:scale(1.03);
+}
+
+/* Traum-Einträge */
+
+.dream{
+    margin-top:15px;
+    background:rgba(255,255,255,0.06);
+    padding:18px;
+    border-radius:18px;
+    transition:0.3s;
+}
+
+.dream:hover{
+    background:rgba(255,255,255,0.12);
+}
+
+.date{
+    opacity:0.7;
+    margin-bottom:10px;
+    font-size:0.9rem;
+}
+
+.analysis{
+    margin-top:15px;
+    line-height:1.7;
+    color:#dcc3ff;
+}
+
+/* Traumfänger */
+
+.dreamcatcher{
+    position:fixed;
+    top:20px;
+    right:25px;
+    width:130px;
+    height:130px;
+    border:4px solid #b366ff;
+    border-radius:50%;
+    opacity:0.8;
+}
+
+.dreamcatcher::before{
+    content:"";
+    position:absolute;
+    width:75px;
+    height:75px;
+    border:2px solid white;
+    border-radius:50%;
+    top:23px;
+    left:23px;
+}
+
+.feather{
+    position:absolute;
+    width:2px;
+    height:70px;
+    background:white;
+    bottom:-70px;
+}
+
+.feather::after{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:30px;
+    background:#c89cff;
+    border-radius:50%;
+    left:-8px;
+    bottom:0;
+}
+
+.f1{left:30px;}
+.f2{left:63px;}
+.f3{left:95px;}
+
+/* Statistik */
+
+.stats{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.stat-box{
+    flex:1;
+    min-width:200px;
+    background:rgba(255,255,255,0.06);
+    padding:20px;
+    border-radius:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Sterne -->
+
+<script>
+for(let i=0;i<250;i++){
+    let star=document.createElement("div");
+    star.classList.add("star");
+
+    let size=Math.random()*3;
+
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+
+    star.style.animationDuration=(Math.random()*4+2)+"s";
+
+    document.body.appendChild(star);
+}
+</script>
+
+<!-- Traumfänger -->
+
+<div class="dreamcatcher">
+    <div class="feather f1"></div>
+    <div class="feather f2"></div>
+    <div class="feather f3"></div>
+</div>
+
+<div class="container">
+
+<h1 class="main-title">Traum-Analyse</h1>
+
+<!-- Login -->
+
+<div class="card">
+    <h2>Login / Registrierung</h2>
+
+    <input type="text" id="username" placeholder="Benutzername">
+
+    <button onclick="login()">Anmelden</button>
+
+    <p id="welcome"></p>
+</div>
+
+<!-- Eingabe -->
+
+<div class="card">
+
+    <h2>Traum eingeben</h2>
+
+    <textarea id="dreamInput" placeholder="Beschreibe deinen Traum..."></textarea>
+
+    <button onclick="saveDream()">
+        Traum speichern & analysieren
+    </button>
+
+</div>
+
+<!-- Suche -->
+
+<div class="card">
+
+    <h2>Träume durchsuchen</h2>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Nach Symbolen oder Emotionen suchen..."
+        onkeyup="displayDreams()"
+    >
+
+</div>
+
+<!-- Wrapped -->
+
+<div class="card">
+
+    <h2>🌙 Traum Wrapped</h2>
+
+    <div id="wrapped"></div>
+
+</div>
+
+<!-- Tagebuch -->
+
+<div class="card">
+
+    <h2>📖 Traumtagebuch</h2>
+
+    <div id="dreamList"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* Login */
+
+function login(){
+
+    const user=document.getElementById("username").value;
+
+    if(user.trim()===""){
+        alert("Bitte Benutzernamen eingeben.");
+        return;
+    }
+
+    localStorage.setItem("dreamUser",user);
+
+    document.getElementById("welcome").innerHTML=
+        "Willkommen zurück, "+user+" 🌙";
+}
+
+window.onload=function(){
+
+    const savedUser=localStorage.getItem("dreamUser");
+
+    if(savedUser){
+        document.getElementById("welcome").innerHTML=
+            "Willkommen zurück, "+savedUser+" 🌙";
+    }
+
+    displayDreams();
+    generateWrapped();
+}
+
+/* Traumanalyse */
+
+const symbols={
+    wasser:"Emotionale Tiefe und Unterbewusstsein",
+    fallen:"Kontrollverlust oder Unsicherheit",
+    fliegen:"Freiheit und Selbstentwicklung",
+    schlange:"Transformation oder Angst",
+    tod:"Neubeginn und Veränderung",
+    dunkelheit:"Innere Unsicherheit",
+    haus:"Das eigene Selbst",
+    schule:"Leistungsdruck",
+    meer:"Tiefe Emotionen",
+    baby:"Neue Lebensphase"
+};
+
+const emotions={
+    angst:"Stress oder Sorgen",
+    glücklich:"Innere Zufriedenheit",
+    traurig:"Emotionale Belastung",
+    liebe:"Verbundenheit",
+    panik:"Überforderung",
+    ruhe:"Innerer Frieden"
+};
+
+function analyzeDream(text){
+
+    let lower=text.toLowerCase();
+
+    let foundSymbols=[];
+    let foundEmotions=[];
+
+    for(let key in symbols){
+
+        if(lower.includes(key)){
+            foundSymbols.push(
+                key+" → "+symbols[key]
+            );
+        }
+    }
+
+    for(let key in emotions){
+
+        if(lower.includes(key)){
+            foundEmotions.push(
+                key+" → "+emotions[key]
+            );
+        }
+    }
+
+    let meaning="";
+
+    if(foundSymbols.length===0 &&
+       foundEmotions.length===0){
+
+        meaning=
+        "Der Traum verarbeitet möglicherweise Alltagserlebnisse und unbewusste Gedanken.";
+
+    }else{
+
+        meaning=
+        "Der Traum deutet auf emotionale Prozesse und innere Themen hin.";
+    }
+
+    return{
+        symbols:foundSymbols,
+        emotions:foundEmotions,
+        meaning:meaning
+    };
+}
+
+/* Traum speichern */
+
+function saveDream(){
+
+    const input=document.getElementById("dreamInput");
+
+    if(input.value.trim()===""){
+        alert("Bitte einen Traum eingeben.");
+        return;
+    }
+
+    const dreams=
+        JSON.parse(localStorage.getItem("dreams")) || [];
+
+    const analysis=
+        analyzeDream(input.value);
+
+    const dream={
+
+        text:input.value,
+
+        date:new Date().toLocaleString(),
+
+        analysis:analysis
+    };
+
+    dreams.push(dream);
+
+    localStorage.setItem(
+        "dreams",
+        JSON.stringify(dreams)
+    );
+
+    input.value="";
+
+    displayDreams();
+
+    generateWrapped();
+}
+
+/* Träume anzeigen */
+
+function displayDreams(){
+
+    const container=
+        document.getElementById("dreamList");
+
+    const search=
+        document.getElementById("search")
+        .value.toLowerCase();
+
+    const dreams=
+        JSON.parse(localStorage.getItem("dreams")) || [];
+
+    container.innerHTML="";
+
+    dreams.slice().reverse().forEach(dream=>{
+
+        if(
+            dream.text.toLowerCase().includes(search)
+            ||
+            JSON.stringify(dream.analysis)
+            .toLowerCase()
+            .includes(search)
+        ){
+
+            const div=document.createElement("div");
+
+            div.classList.add("dream");
+
+            div.innerHTML=`
+
+                <div class="date">
+                    ${dream.date}
+                </div>
+
+                <p>${dream.text}</p>
+
+                <div class="analysis">
+
+                    <strong>Symbole:</strong><br>
+
+                    ${
+                        dream.analysis.symbols.join("<br>")
+                        || "Keine erkannt"
+                    }
+
+                    <br><br>
+
+                    <strong>Emotionen:</strong><br>
+
+                    ${
+                        dream.analysis.emotions.join("<br>")
+                        || "Keine erkannt"
+                    }
+
+                    <br><br>
+
+                    <strong>Mögliche Bedeutung:</strong><br>
+
+                    ${dream.analysis.meaning}
+
+                </div>
+            `;
+
+            container.appendChild(div);
+        }
+
+    });
+
+}
+
+/* Traum Wrapped */
+
+function generateWrapped(){
+
+    const dreams=
+        JSON.parse(localStorage.getItem("dreams")) || [];
+
+    let symbolCounter={};
+    let emotionCounter={};
+
+    dreams.forEach(d=>{
+
+        d.analysis.symbols.forEach(s=>{
+
+            let key=s.split(" → ")[0];
+
+            symbolCounter[key]=
+                (symbolCounter[key]||0)+1;
+        });
+
+        d.analysis.emotions.forEach(e=>{
+
+            let key=e.split(" → ")[0];
+
+            emotionCounter[key]=
+                (emotionCounter[key]||0)+1;
+        });
+
+    });
+
+    function top(obj){
+
+        let max=0;
+        let result="Keine";
+
+        for(let key in obj){
+
+            if(obj[key]>max){
+
+                max=obj[key];
+
+                result=key;
+            }
+        }
+
+        return result;
+    }
+
+    document.getElementById("wrapped")
+    .innerHTML=`
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <h3>🌙 Anzahl Träume</h3>
+                <p>${dreams.length}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>🔮 Häufigstes Symbol</h3>
+                <p>${top(symbolCounter)}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>💜 Häufigste Emotion</h3>
+                <p>${top(emotionCounter)}</p>
+            </div>
+
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
